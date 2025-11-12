@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能网页排版工具</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <main class="app">
+        <header class="app__header">
+            <h1>智能网页排版工具</h1>
+            <p>按需求快速清理、优化并本地化内容中的图片。</p>
+        </header>
+        <section class="wordpress" aria-labelledby="wordpress-heading">
+            <div class="wordpress__header">
+                <h2 id="wordpress-heading">WordPress 发布中心</h2>
+                <p>配置 WordPress 站点并一键将内容发布到草稿箱。</p>
+            </div>
+            <div class="wordpress__grid">
+                <div class="wordpress__publish">
+                    <div class="field">
+                        <label for="post-title">文章标题</label>
+                        <input id="post-title" type="text" placeholder="请输入文章标题">
+                    </div>
+                    <div class="field">
+                        <label for="post-tags">文章标签</label>
+                        <input id="post-tags" type="text" placeholder="多个标签使用逗号分隔">
+                    </div>
+                    <div class="field">
+                        <label for="wp-site-select">发布站点</label>
+                        <select id="wp-site-select">
+                            <option value="">请选择已配置的站点</option>
+                        </select>
+                    </div>
+                    <div class="field field--inline">
+                        <div class="field__body">
+                            <label for="wp-category-select">发布分类</label>
+                            <select id="wp-category-select" disabled>
+                                <option value="">请选择分类（可选）</option>
+                            </select>
+                        </div>
+                        <button id="refresh-categories" class="btn btn--ghost" type="button">刷新分类</button>
+                    </div>
+                    <button id="publish-draft" class="btn btn--primary" type="button">发布到草稿箱</button>
+                </div>
+                <div class="wordpress__config">
+                    <h3>站点账号配置</h3>
+                    <form id="wp-config-form" class="config-form">
+                        <div class="field">
+                            <label for="config-name">站点名称</label>
+                            <input id="config-name" type="text" required placeholder="用于识别站点的名称">
+                        </div>
+                        <div class="field">
+                            <label for="config-url">WordPress 地址</label>
+                            <input id="config-url" type="url" required placeholder="例如：https://example.com">
+                        </div>
+                        <div class="field">
+                            <label for="config-username">用户名</label>
+                            <input id="config-username" type="text" required placeholder="WordPress 用户名">
+                        </div>
+                        <div class="field">
+                            <label for="config-password">应用密码</label>
+                            <input id="config-password" type="password" required placeholder="WordPress 应用密码">
+                        </div>
+                        <button type="submit" class="btn btn--accent">保存站点配置</button>
+                    </form>
+                    <div id="wp-account-list" class="account-list" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+        <section class="controls">
+            <div class="controls__primary">
+                <button id="toggle-html" class="btn">HTML 源码</button>
+                <button id="format" class="btn btn--primary">一键排版</button>
+                <button id="copy" class="btn">复制源码</button>
+                <button id="clear" class="btn btn--ghost">清空内容</button>
+                <button id="localize-images" class="btn btn--accent">本地化图片</button>
+            </div>
+            <div class="controls__options">
+                <label><input type="checkbox" id="opt-clear-scripts" checked> 清除脚本</label>
+                <label><input type="checkbox" id="opt-clear-objects" checked> 清除对象</label>
+                <label><input type="checkbox" id="opt-clear-attributes" checked> 清除属性</label>
+                <label><input type="checkbox" id="opt-format-lines" checked> 格式化行</label>
+                <label><input type="checkbox" id="opt-clean-links" checked> 清理链接</label>
+                <label><input type="checkbox" id="opt-clear-images"> 清除图片</label>
+                <label><input type="checkbox" id="opt-clear-tags" checked> 清除标签</label>
+            </div>
+        </section>
+        <section class="editor" aria-label="内容编辑器">
+            <div id="visual-editor" class="editor__surface" contenteditable="true" spellcheck="false"></div>
+            <textarea id="html-editor" class="editor__source" spellcheck="false"></textarea>
+        </section>
+        <section class="status" id="status" aria-live="polite"></section>
+        <section class="helper">
+            <h2>使用说明</h2>
+            <ul>
+                <li>将内容粘贴至上方编辑区域，默认显示排版视图。</li>
+                <li>点击「HTML 源码」按钮可在排版视图与源码视图之间切换。</li>
+                <li>点击「一键排版」按照所选选项完成内容清理。</li>
+                <li>点击「本地化图片」可下载外链图片并替换为本站本地地址。</li>
+                <li>在「WordPress 发布中心」中配置站点账号后，可填写标题、标签并一键发布到草稿箱。</li>
+            </ul>
+        </section>
+    </main>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
