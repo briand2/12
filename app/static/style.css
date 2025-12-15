@@ -1,0 +1,212 @@
+:root {
+  --primary: #1b5fde;
+  --primary-light: #e8f1ff;
+  --bg: #f6f9ff;
+  --text: #0f1d40;
+  --card: #ffffff;
+  --muted: #5d6a85;
+  --danger: #e45858;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, var(--bg), #d7e6ff);
+  color: var(--text);
+}
+
+header {
+  padding: 24px;
+  background: var(--card);
+  box-shadow: 0 8px 30px rgba(15, 29, 64, 0.08);
+  border-bottom: 4px solid var(--primary);
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  color: var(--primary);
+}
+
+header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+main {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 6px 24px rgba(27, 95, 222, 0.1);
+  border: 1px solid #e2ebff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+label {
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input, textarea, select, button {
+  border: 1px solid #d9e3ff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(27, 95, 222, 0.15);
+}
+
+button {
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 4px 14px rgba(27, 95, 222, 0.25);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+.account-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.account-list th, .account-list td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #eef2ff;
+}
+
+.account-list th {
+  text-align: left;
+  color: var(--muted);
+}
+
+.account-list td {
+  font-size: 14px;
+}
+
+.inline {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.inline input {
+  width: 120px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+}
+
+.sidebar {
+  position: sticky;
+  top: 12px;
+}
+
+.task {
+  border: 1px solid #e9f0ff;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: var(--primary-light);
+}
+
+.task-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.status {
+  background: #ffffff;
+  color: var(--primary);
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #d9e6ff;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #5b8fff);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.actions button {
+  width: 100%;
+}
+
+.log-box {
+  background: #0f1d40;
+  color: #d9e3ff;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  border-radius: 12px;
+  padding: 12px;
+  height: 400px;
+  overflow: auto;
+  box-shadow: inset 0 0 0 1px #1b2a55;
+}
+
+.full {
+  grid-column: 1/-1;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: relative;
+  }
+}

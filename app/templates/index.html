@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Telegram 多线程下载器</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Telegram 多线程下载器</h1>
+      <p>Telethon · workers={{ defaults.workers }} · chunk={{ defaults.chunk // 1024 // 1024 }}MB</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>账户中心</h2>
+        <form method="post" action="/accounts" class="grid">
+          <label>账户 ID<input required name="account_id" placeholder="例如 my-account" /></label>
+          <label>API ID<input required name="api_id" type="number" placeholder="从 my.telegram.org 获取" /></label>
+          <label>API Hash<input required name="api_hash" /></label>
+          <label>手机号<input required name="phone" placeholder="+86..." /></label>
+          <button type="submit">保存账户</button>
+        </form>
+
+        <div class="account-list">
+          {% if accounts %}
+            <table>
+              <thead><tr><th>ID</th><th>手机号</th><th>验证码</th><th>动作</th></tr></thead>
+              <tbody>
+                {% for account in accounts.values() %}
+                <tr>
+                  <td>{{ account.account_id }}</td>
+                  <td>{{ account.phone }}</td>
+                  <td>
+                    <form method="post" action="/accounts/login" class="inline">
+                      <input type="hidden" name="account_id" value="{{ account.account_id }}" />
+                      <input required name="code" placeholder="验证码" />
+                      <input name="password" placeholder="(可选)二步验证密码" />
+                      <button type="submit">登录</button>
+                    </form>
+                  </td>
+                  <td>
+                    <form method="post" action="/accounts/code" class="inline">
+                      <input type="hidden" name="account_id" value="{{ account.account_id }}" />
+                      <button type="submit">申请验证码</button>
+                    </form>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% else %}
+            <p>尚未保存任何账户。</p>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>创建下载任务</h2>
+        <form method="post" action="/tasks" class="grid">
+          <label>选择账户
+            <select name="account_id" required>
+              <option value="">选择一个账户</option>
+              {% for account in accounts.values() %}
+                <option value="{{ account.account_id }}">{{ account.account_id }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>线程数<input type="number" name="threads" value="{{ defaults.workers }}" min="1" max="16" /></label>
+          <label>保存目录<input name="target_dir" placeholder="downloads/myfolder" /></label>
+          <label class="full">文件直链或分享链接（每行一个）
+            <textarea name="links" rows="4" placeholder="https://t.me/channel/123"></textarea>
+          </label>
+          <button type="submit">创建任务</button>
+        </form>
+      </section>
+
+      <section class="layout">
+        <div class="sidebar card">
+          <h2>任务进度</h2>
+          <div id="tasks">
+            {% for task in tasks.values() %}
+              <div class="task">
+                <div class="task-head">
+                  <strong>{{ task.file_name or task.link }}</strong>
+                  <span class="status">{{ task.status }}</span>
+                </div>
+                <p>目录：{{ task.target_dir }}</p>
+                <p>进度：{{ task.progress }}% ｜ 速度：{{ task.speed }} KB/s</p>
+                <div class="progress"><span style="width: {{ task.progress }}%"></span></div>
+              </div>
+            {% else %}
+              <p>暂无任务</p>
+            {% endfor %}
+          </div>
+
+          <form method="post" action="/tasks/actions" class="actions">
+            <button name="action" value="restart" type="submit">重新开始失败/暂停</button>
+            <button name="action" value="pause" type="submit">全部暂停</button>
+            <button name="action" value="clear" type="submit" class="danger">清理全部任务</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>下载日志</h2>
+          <div id="logs" class="log-box">
+            {% for line in logs %}
+              <div>{{ line }}</div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      async function refresh() {
+        const res = await fetch('/status');
+        const data = await res.json();
+        const tasksBox = document.getElementById('tasks');
+        tasksBox.innerHTML = '';
+        Object.values(data.tasks).forEach(task => {
+          tasksBox.innerHTML += `
+            <div class="task">
+              <div class="task-head">
+                <strong>${task.file_name || task.link}</strong>
+                <span class="status">${task.status}</span>
+              </div>
+              <p>目录：${task.target_dir}</p>
+              <p>进度：${task.progress}% ｜ 速度：${task.speed} KB/s</p>
+              <div class="progress"><span style="width: ${task.progress}%"></span></div>
+            </div>`;
+        });
+        const logBox = document.getElementById('logs');
+        logBox.innerHTML = data.logs.map(l => `<div>${l}</div>`).join('');
+        logBox.scrollTop = logBox.scrollHeight;
+      }
+      setInterval(refresh, 4000);
+    </script>
+  </body>
+</html>
